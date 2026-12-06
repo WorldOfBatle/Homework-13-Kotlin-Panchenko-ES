@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/bookshelf_margin"
+    android:paddingTop="@dimen/bookshelf_margin"
+    android:paddingEnd="@dimen/bookshelf_margin"
+    android:paddingBottom="@dimen/book_card_padding"
+    android:text="@string/bookshelf_title"
+    android:textAppearance="?attr/textAppearanceHeadlineSmall"
+    android:textStyle="bold" />

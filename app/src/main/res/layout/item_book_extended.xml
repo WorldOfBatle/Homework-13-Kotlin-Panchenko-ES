@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/bookshelf_margin"
+    android:layout_marginVertical="@dimen/book_card_gap"
+    app:cardBackgroundColor="?attr/colorSurface"
+    app:cardCornerRadius="@dimen/book_card_radius"
+    app:cardElevation="@dimen/book_card_elevation">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/bookContent"
+            layout="@layout/book_card_content" />
+
+        <TextView
+            android:id="@+id/bookDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/book_card_padding"
+            android:paddingEnd="@dimen/book_card_padding"
+            android:paddingBottom="@dimen/book_card_padding"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            tools:text="В Москве появляется загадочный профессор Воланд со своей свитой." />
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
