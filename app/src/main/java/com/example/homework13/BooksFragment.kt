@@ -58,7 +58,7 @@ class BooksFragment : Fragment() {
         val adapter = BooksAdapter(books)
         binding.booksList.layoutManager = LinearLayoutManager(requireContext())
         binding.booksList.adapter = adapter
-        setupBookDragging(adapter)
+        setupBookGestures(adapter)
 
         binding.addBookButton.setOnClickListener {
             val book = Book(
@@ -75,17 +75,18 @@ class BooksFragment : Fragment() {
         }
     }
 
-    private fun setupBookDragging(adapter: BooksAdapter) {
+    private fun setupBookGestures(adapter: BooksAdapter) {
         val callback = object : ItemTouchHelper.SimpleCallback(
             ItemTouchHelper.UP or ItemTouchHelper.DOWN,
-            0
+            ItemTouchHelper.LEFT
         ) {
-            override fun getDragDirs(
+            override fun getMovementFlags(
                 recyclerView: RecyclerView,
                 viewHolder: RecyclerView.ViewHolder
             ): Int {
+                // Позицию 0 занимает заголовок. Жесты доступны с первой книги.
                 if (viewHolder.bindingAdapterPosition <= 0) return 0
-                return super.getDragDirs(recyclerView, viewHolder)
+                return super.getMovementFlags(recyclerView, viewHolder)
             }
 
             override fun onMove(
@@ -97,7 +98,6 @@ class BooksFragment : Fragment() {
                 val to = target.bindingAdapterPosition
                 if (from <= 0 || to <= 0) return false
 
-                // В адаптере позицию 0 занимает заголовок.
                 val book = books.removeAt(from - 1)
                 books.add(to - 1, book)
                 adapter.notifyItemMoved(from, to)
@@ -105,7 +105,11 @@ class BooksFragment : Fragment() {
             }
 
             override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
-                // На этом этапе включено только перетаскивание.
+                val position = viewHolder.bindingAdapterPosition
+                if (position <= 0) return
+
+                books.removeAt(position - 1)
+                adapter.notifyItemRemoved(position)
             }
         }
 
