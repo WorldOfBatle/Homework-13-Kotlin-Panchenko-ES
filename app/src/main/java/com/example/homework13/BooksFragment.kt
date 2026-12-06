@@ -13,7 +13,9 @@ class BooksFragment : Fragment() {
     private var _binding: FragmentBooksBinding? = null
     private val binding get() = requireNotNull(_binding)
 
-    private val books = listOf(
+    private var nextBookNumber = 1
+
+    private val books = mutableListOf(
         Book(
             "Мастер и Маргарита",
             "Михаил Булгаков",
@@ -51,15 +53,22 @@ class BooksFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val adapter = BooksAdapter(books)
         binding.booksList.layoutManager = LinearLayoutManager(requireContext())
-        binding.booksList.adapter = BooksAdapter(books)
+        binding.booksList.adapter = adapter
 
         binding.addBookButton.setOnClickListener {
-            android.widget.Toast.makeText(
-                requireContext(),
-                R.string.add_book_message,
-                android.widget.Toast.LENGTH_SHORT
-            ).show()
+            val book = Book(
+                "Новая книга №$nextBookNumber",
+                "Автор не указан",
+                R.drawable.ic_book_cover
+            )
+            books.add(book)
+            nextBookNumber++
+
+            val position = adapter.itemCount - 1
+            adapter.notifyItemInserted(position)
+            binding.booksList.smoothScrollToPosition(position)
         }
     }
 
