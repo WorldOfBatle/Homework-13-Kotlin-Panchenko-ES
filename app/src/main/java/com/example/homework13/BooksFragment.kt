@@ -51,12 +51,20 @@ class BooksFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.root.layoutManager = LinearLayoutManager(requireContext())
-        binding.root.adapter = BooksAdapter(books)
+        binding.booksList.layoutManager = LinearLayoutManager(requireContext())
+        binding.booksList.adapter = BooksAdapter(books)
+
+        binding.addBookButton.setOnClickListener {
+            android.widget.Toast.makeText(
+                requireContext(),
+                R.string.add_book_message,
+                android.widget.Toast.LENGTH_SHORT
+            ).show()
+        }
     }
 
     override fun onDestroyView() {
-        binding.root.adapter = null
+        binding.booksList.adapter = null
         super.onDestroyView()
         _binding = null
     }

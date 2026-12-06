@@ -9,4 +9,5 @@
     <dimen name="book_cover_height">80dp</dimen>
     <dimen name="favorite_button_size">48dp</dimen>
     <dimen name="weighted_width">0dp</dimen>
+    <dimen name="books_list_bottom_padding">88dp</dimen>
 </resources>
